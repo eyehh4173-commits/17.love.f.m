@@ -15,6 +15,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 .wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .card{width:100%;max-width:680px;background:linear-gradient(155deg,rgba(36,11,46,.9),rgba(12,4,18,.95));backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);border-radius:34px;padding:36px 26px;text-align:center;border:1.5px solid rgba(255,215,0,.5);box-shadow:0 35px 80px rgba(0,0,0,.95),0 0 35px rgba(255,215,0,.12),inset 0 1px 2px rgba(255,255,255,.3);animation:pop .8s cubic-bezier(.16,1,.3,1)}
 @keyframes pop{from{opacity:0;transform:scale(.92) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.auth-inp{width:100%;padding:16px 20px;border-radius:18px;border:1.5px solid rgba(255,215,0,.45);background:rgba(0,0,0,.55);color:#fff;font-size:17px;font-weight:700;margin-bottom:14px;outline:none;text-align:center;transition:.3s}
+.auth-inp:focus{border-color:#ff2a6d;box-shadow:0 0 20px rgba(255,42,109,.45)}
+.auth-btn{width:100%;padding:17px;border-radius:20px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(135deg,#e11d48,#ff4d8d,#f59e0b);background-size:200% auto;color:#fff;font-size:18.5px;font-weight:900;cursor:pointer;box-shadow:0 14px 30px rgba(225,29,72,.5);transition:.4s;margin-top:6px}
+.auth-btn:hover{background-position:right center;transform:translateY(-3px);box-shadow:0 18px 35px rgba(225,29,72,.65)}
 .prog-bar{width:100%;height:10px;background:rgba(255,255,255,.08);border-radius:12px;margin-bottom:24px;overflow:hidden;border:1px solid rgba(255,215,0,.25);padding:1px}
 .prog-fill{height:100%;width:12.5%;border-radius:10px;background:linear-gradient(90deg,#ff2a6d,#ffd700,#ff8da1);box-shadow:0 0 12px rgba(255,215,0,.6);transition:.5s ease}
 .q-num{display:inline-block;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.35);padding:4px 16px;border-radius:20px;color:#ffd700;font-size:14px;font-weight:700;margin-bottom:14px}
@@ -29,7 +33,8 @@ textarea:focus{border-color:#ff2a6d;box-shadow:0 0 25px rgba(255,42,109,.5)}
 .feedback{margin-top:18px;font-size:16px;font-weight:700;min-height:26px}
 .next-btn{margin-top:22px;width:100%;padding:17px;border-radius:20px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(135deg,#e11d48,#ff4d8d,#f59e0b);background-size:200% auto;color:#fff;font-size:18.5px;font-weight:900;cursor:pointer;display:none;box-shadow:0 14px 30px rgba(225,29,72,.5);transition:.4s}
 .next-btn:hover{background-position:right center;transform:translateY(-3px);box-shadow:0 18px 35px rgba(225,29,72,.65)}
-#bday-screen{display:none;max-width:780px}
+#quiz-screen,#bday-screen{display:none}
+#bday-screen{max-width:780px}
 .crown-top{font-size:32px;letter-spacing:10px;margin-bottom:10px;filter:drop-shadow(0 0 12px rgba(255,215,0,.6))}
 .title{font-size:31px;font-weight:900;background:linear-gradient(to right,#fff,#ffd700,#ff6b9d,#ffd700,#fff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shn 3.2s linear infinite;margin-bottom:20px}
 @keyframes shn{to{background-position:200% center}}
@@ -45,12 +50,15 @@ textarea:focus{border-color:#ff2a6d;box-shadow:0 0 25px rgba(255,42,109,.5)}
 .msg-box p{margin-bottom:16px}
 .hl{color:#ffd700;font-weight:900;text-shadow:0 0 10px rgba(255,215,0,.3)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(14px);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
-.modal-box{width:100%;max-width:540px;background:#180922;border:1.5px solid #ffd700;border-radius:26px;padding:25px;text-align:right;max-height:85vh;overflow-y:auto;box-shadow:0 25px 60px #000}
+.modal-box{width:100%;max-width:580px;background:#180922;border:1.5px solid #ffd700;border-radius:26px;padding:25px;text-align:right;max-height:85vh;overflow-y:auto;box-shadow:0 25px 60px #000}
 .modal-hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,215,0,.3);padding-bottom:12px;margin-bottom:16px}
 .close-btn{background:#ef4444;border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-weight:900;cursor:pointer}
 .admin-inp{width:100%;padding:13px;border-radius:14px;border:1.5px solid #ffd700;background:#0a0310;color:#ffd700;text-align:center;font-size:18px;margin:12px 0;outline:none;direction:ltr}
-.log-item{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 15px;margin-bottom:10px;border-right:3px solid #ffd700;font-size:14.5px}
+.user-card{background:rgba(255,215,0,.07);border:1.5px solid rgba(255,215,0,.4);border-radius:18px;padding:16px;margin-bottom:18px}
+.user-hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,215,0,.25);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.log-item{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 14px;margin-bottom:8px;border-right:3px solid #ff2a6d;font-size:14px}
 .copy-btn{width:100%;padding:13px;border-radius:14px;border:none;background:linear-gradient(90deg,#10b981,#059669);color:#fff;font-weight:900;font-size:15.5px;cursor:pointer;margin-top:10px}
+.del-btn{background:rgba(239,68,68,.2);border:1px solid #ef4444;color:#fca5a5;padding:4px 10px;border-radius:10px;font-size:12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -59,7 +67,18 @@ textarea:focus{border-color:#ff2a6d;box-shadow:0 0 25px rgba(255,42,109,.5)}
 <canvas id="bg"></canvas>
 
 <div class="wrap">
+  <div id="login-screen" class="card" style="max-width:480px">
+    <div class="crown-top">👑 ✨ 💖</div>
+    <div class="title" style="font-size:27px;margin-bottom:10px">سجلي الدخول يا حبيبتي ❤️</div>
+    <p style="color:#e2d1e8;font-size:15px;margin-bottom:22px">اكتبي اسمك وباسورد خاص بيكي عشان ندخل على المفاجأة 🎁✨</p>
+    <input type="text" id="user-name" class="auth-inp" placeholder="اكتبي اسمك هنا... 🌸">
+    <input type="password" id="user-pass" class="auth-inp" placeholder="اكتبي باسورد خاص بيكي... 🔐" onkeydown="if(event.key==='Enter')handleAuth()">
+    <div id="auth-msg" style="font-size:14.5px;font-weight:700;min-height:22px;margin-bottom:8px"></div>
+    <button class="auth-btn" onclick="handleAuth()">دخول للمفاجأة 👑✨</button>
+  </div>
+
   <div id="quiz-screen" class="card">
+    <div id="welcome-tag" style="color:#ffd700;font-size:15px;font-weight:800;margin-bottom:12px"></div>
     <div class="prog-bar"><div id="prog" class="prog-fill"></div></div>
     <div id="q-num" class="q-num">السؤال 1 من 8</div>
     <div id="q-text" class="q-text"></div>
@@ -126,24 +145,25 @@ textarea:focus{border-color:#ff2a6d;box-shadow:0 0 25px rgba(255,42,109,.5)}
 <div id="admin-modal" class="modal">
   <div class="modal-box">
     <div class="modal-hdr">
-      <h3 style="color:#ffd700">لوحة متابعة الإجابات ⚙️👑</h3>
+      <h3 style="color:#ffd700">قاعدة البيانات والمتابعة ⚙️👑</h3>
       <button class="close-btn" onclick="closeAdmin()">✕</button>
     </div>
     <div id="admin-login">
-      <p style="font-size:14px;color:#e2d1e8">اكتب الباسورد لعرض الإجابات:</p>
+      <p style="font-size:14px;color:#e2d1e8">اكتب الباسورد لعرض بيانات وإجابات المستخدمين:</p>
       <input type="password" id="admin-pw" class="admin-inp" placeholder="Password..." onkeydown="if(event.key==='Enter')checkAdmin()">
       <button class="next-btn" style="display:block;margin-top:8px" onclick="checkAdmin()">دخول 🔓</button>
       <p id="admin-err" style="color:#ef4444;font-size:13px;margin-top:8px;display:none">الباسورد غير صحيح!</p>
     </div>
     <div id="admin-data" style="display:none">
       <div id="logs-list"></div>
-      <button class="copy-btn" onclick="copyReport()">نسخ كل الإجابات 📋✨</button>
+      <button class="copy-btn" onclick="copyReport()">نسخ كل البيانات والإجابات 📋✨</button>
     </div>
   </div>
 </div>
-
 <script>
 const ADMIN_PASS="m7md";
+const MAX_USERS=6;
+const DB_KEY="mido_bday_users_db";
 
 const c=document.getElementById('bg'),x=c.getContext('2d');
 let w=c.width=innerWidth,h=c.height=innerHeight;
@@ -173,14 +193,92 @@ const questions=[
 ];
 
 let cur=0;
-let userAnswers=[];
-try{userAnswers=JSON.parse(localStorage.getItem('mido_bday_logs'))||[];}catch(e){userAnswers=[];}
+let currentUser=null;
+
+function getDB(){
+  try{return JSON.parse(localStorage.getItem(DB_KEY))||[];}catch(e){return [];}
+}
+function saveDB(db){
+  localStorage.setItem(DB_KEY,JSON.stringify(db));
+}
+
+function handleAuth(){
+  const nameInp=document.getElementById('user-name').value.trim();
+  const passInp=document.getElementById('user-pass').value.trim();
+  const msg=document.getElementById('auth-msg');
+
+  if(!nameInp||!passInp){
+    msg.style.color='#fca5a5';
+    msg.textContent='من فضلك اكتبي اسمك والباسورد الخاص بيكي الأول 🥺❤️';
+    return;
+  }
+
+  let db=getDB();
+  let existing=db.find(u=>u.name.toLowerCase()===nameInp.toLowerCase());
+
+  if(existing){
+    if(existing.pass!==passInp){
+      msg.style.color='#ef4444';
+      msg.textContent='الباسورد ده غلط يا قمر، جربي تاني 🔐';
+      return;
+    }
+    existing.visits=(existing.visits||1)+1;
+    existing.lastSeen=new Date().toLocaleString('ar-EG');
+    saveDB(db);
+    currentUser=existing;
+    msg.style.color='#6ee7b7';
+    msg.textContent=`نورتي من تاني يا ${existing.name} ❤️✨`;
+    setTimeout(()=>startSession(existing),700);
+  }else{
+    if(db.length>=MAX_USERS){
+      msg.style.color='#ef4444';
+      msg.textContent='عذراً، التسجيل مغلق حالياً 🔒';
+      return;
+    }
+    const newUser={
+      id:Date.now(),
+      name:nameInp,
+      pass:passInp,
+      createdAt:new Date().toLocaleString('ar-EG'),
+      lastSeen:new Date().toLocaleString('ar-EG'),
+      visits:1,
+      answers:[]
+    };
+    db.push(newUser);
+    saveDB(db);
+    currentUser=newUser;
+    msg.style.color='#ffd700';
+    msg.textContent=`أهلاً بيكي يا ${newUser.name} نورتي دنيتي 👑❤️`;
+    setTimeout(()=>startSession(newUser),700);
+  }
+}
+
+function startSession(user){
+  document.getElementById('login-screen').style.display='none';
+  const answeredCount=user.answers?user.answers.filter(Boolean).length:0;
+  if(answeredCount>=questions.length){
+    document.getElementById('bday-screen').style.display='block';
+  }else{
+    cur=answeredCount;
+    document.getElementById('welcome-tag').textContent=`منورة يا ${user.name} 👑❤️`;
+    document.getElementById('quiz-screen').style.display='block';
+    loadQ();
+  }
+}
 
 const qNum=document.getElementById('q-num'),qText=document.getElementById('q-text'),optsArea=document.getElementById('opts-area'),fb=document.getElementById('feedback'),nextBtn=document.getElementById('next-btn'),prog=document.getElementById('prog');
 
-function saveLog(qIndex,qTitle,ansText,status){
-  userAnswers[qIndex]={q:qTitle,a:ansText,s:status};
-  localStorage.setItem('mido_bday_logs',JSON.stringify(userAnswers));
+function saveUserAnswer(qIndex,qTitle,ansText,status){
+  if(!currentUser)return;
+  let db=getDB();
+  let idx=db.findIndex(u=>u.id===currentUser.id);
+  if(idx!==-1){
+    if(!db[idx].answers)db[idx].answers=[];
+    db[idx].answers[qIndex]={q:qTitle,a:ansText,s:status};
+    db[idx].lastSeen=new Date().toLocaleString('ar-EG');
+    saveDB(db);
+    currentUser=db[idx];
+  }
 }
 
 function loadQ(){
@@ -191,6 +289,7 @@ function loadQ(){
   optsArea.innerHTML='';
   fb.textContent='';
   nextBtn.style.display='none';
+  nextBtn.textContent=cur===questions.length-1?"افتحي مفاجأتك 🎂🎁":"التالي ⬅️";
 
   if(item.type==="mc"){
     item.opts.forEach((optText,idx)=>{
@@ -209,8 +308,7 @@ function loadQ(){
         fb.style.color='#ffd700';
         fb.textContent="أحلى إجابة في الدنيا دي كلها 🥹❤️";
         nextBtn.style.display='block';
-        saveLog(cur,item.q,val,"إجابة مقالية ✍️");
-        if(cur===questions.length-1)nextBtn.textContent="افتحي مفاجأتك 🎂🎁";
+        saveUserAnswer(cur,item.q,val,"إجابة مقالية ✍️");
       }else{
         fb.textContent='';
         nextBtn.style.display='none';
@@ -229,13 +327,13 @@ function checkMC(idx,btn){
     btn.classList.add('correct');
     fb.style.color='#6ee7b7';
     fb.textContent="شطورة يا بنوتي! إجابة صح 100% 👏❤️";
-    saveLog(cur,item.q,item.opts[idx],"إجابة صحيحة ✅");
+    saveUserAnswer(cur,item.q,item.opts[idx],"إجابة صحيحة ✅");
   }else{
     btn.classList.add('wrong');
     allBtns[item.ans].classList.add('correct');
     fb.style.color='#fca5a5';
     fb.textContent="غلط يا رخمة 😉 الصح متعلم بالأخضر أهو!";
-    saveLog(cur,item.q,item.opts[idx],`خطأ ❌ (الصح: ${item.opts[item.ans]})`);
+    saveUserAnswer(cur,item.q,item.opts[idx],`خطأ ❌ (الصح: ${item.opts[item.ans]})`);
   }
   nextBtn.style.display='block';
 }
@@ -252,6 +350,7 @@ function nextQ(){
 
 function openAdmin(){
   document.getElementById('admin-modal').style.display='flex';
+  if(document.getElementById('admin-data').style.display==='block')renderLogs();
 }
 function closeAdmin(){
   document.getElementById('admin-modal').style.display='none';
@@ -266,25 +365,38 @@ function checkAdmin(){
     document.getElementById('admin-err').style.display='block';
   }
 }
+function deleteUser(id){
+  if(!confirm("متأكد إنك عايز تمسح بيانات المستخدم ده؟"))return;
+  let db=getDB().filter(u=>u.id!==id);
+  saveDB(db);
+  renderLogs();
+}
 function renderLogs(){
   const list=document.getElementById('logs-list');
-  let logs=[];
-  try{logs=JSON.parse(localStorage.getItem('mido_bday_logs'))||[];}catch(e){logs=[];}
-  if(!logs.length){
-    list.innerHTML='<p style="color:#aaa;text-align:center;padding:20px">لسه مجاوبتش على أي سؤال لحد دلوقتي 🦆</p>';
+  const db=getDB();
+  if(!db.length){
+    list.innerHTML='<p style="color:#aaa;text-align:center;padding:20px">مفيش أي حد سجل دخول لحد دلوقتي 🦆</p>';
     return;
   }
-  list.innerHTML=logs.map(l=>l?`<div class="log-item"><div style="color:#ffd700;font-weight:700">${l.q}</div><div style="margin:4px 0">إجابتها: <b>${l.a}</b></div><div style="font-size:13px;color:#6ee7b7">${l.s}</div></div>`:'').join('');
+  list.innerHTML=`<div style="color:#6ee7b7;font-size:13.5px;margin-bottom:12px">إجمالي المسجلين: <b>${db.length}</b> من ${MAX_USERS}</div>`+
+  db.map((u,i)=>{
+    const ansList=(u.answers||[]).filter(Boolean);
+    const ansHTML=ansList.length
+      ? ansList.map(l=>`<div class="log-item"><div style="color:#ffd700;font-weight:700">${l.q}</div><div style="margin:3px 0">الإجابة: <b>${l.a}</b></div><div style="font-size:12.5px;color:#6ee7b7">${l.s}</div></div>`).join('')
+      : '<p style="color:#aaa;font-size:13px">لسه مجاوبتش على الأسئلة</p>';
+    return `<div class="user-card"><div class="user-hdr"><div><div style="color:#ffd700;font-weight:900;font-size:16px">👤 ${i+1}- الاسم: ${u.name}</div><div style="color:#ff8da1;font-size:13.5px">🔐 الباسورد: <b dir="ltr">${u.pass}</b></div><div style="color:#ccc;font-size:12px">🕒 عدد مرات الدخول: ${u.visits||1} | آخر ظهور: ${u.lastSeen||''}</div></div><button class="del-btn" onclick="deleteUser(${u.id})">حذف 🗑️</button></div>${ansHTML}</div>`;
+  }).join('');
 }
 function copyReport(){
-  let logs=[];
-  try{logs=JSON.parse(localStorage.getItem('mido_bday_logs'))||[];}catch(e){logs=[];}
-  const txt=logs.filter(Boolean).map(l=>`${l.q}\nإجابتها: ${l.a} (${l.s})`).join('\n\n');
-  navigator.clipboard.writeText(txt||"لا توجد إجابات");
-  alert("تم نسخ التقرير بنجاح! تقدر تبعته لنفسك في أي مكان 📋❤️");
+  const db=getDB();
+  if(!db.length){alert("لا توجد بيانات لنسخها");return;}
+  const txt=db.map((u,i)=>{
+    const ans=(u.answers||[]).filter(Boolean).map(l=>`  - ${l.q}\n    الإجابة: ${l.a} (${l.s})`).join('\n');
+    return `=== مستخدم ${i+1}: ${u.name} | الباسورد: ${u.pass} | مرات الدخول: ${u.visits||1} ===\n${ans||'  (لم يجاوب بعد)'}`;
+  }).join('\n\n');
+  navigator.clipboard.writeText(txt);
+  alert("تم نسخ قاعدة البيانات وكل الإجابات بنجاح 📋❤️");
 }
-
-loadQ();
 </script>
 </body>
 </html>
